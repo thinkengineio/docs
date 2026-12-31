@@ -61,3 +61,6 @@ div[class*="announcementBar"] { min-height: 2.5rem; height: auto; }
 @media (max-width: 996px) {
   .architecture-diagram img { min-width: 1000px; }
 }
+
+/* Discreet, readable publisher notice in the site footer. */
+.ai-use-footer { font-size: .75rem; line-height: 1.45; display: inline-block; max-width: 75ch; margin-top: .65rem; opacity: .88; }
