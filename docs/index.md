@@ -1,12 +1,12 @@
 ---
 slug: /
-title: Engineering Documentation
+title: ThinkEngine Engineering Documentation
 description: Engineering architecture and design of the former independent ThinkEngine and SleuthGraph technologies.
 sidebar_label: Home
 hide_table_of_contents: true
 ---
 
-# Engineering Documentation
+# ThinkEngine Engineering Documentation
 
 The technical record of the independent ThinkEngine and SleuthGraph projects, including system design, component architecture, and data flows.
 

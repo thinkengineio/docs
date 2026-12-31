@@ -3,7 +3,7 @@ import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 
 const config: Config = {
-  title: 'Engineering Documentation',
+  title: 'ThinkEngine Engineering Documentation',
   tagline: 'Engineering architecture and design of independent projects',
   favicon: 'favicon.ico',
   url: 'https://docs.thinkengine.io',
@@ -59,13 +59,13 @@ const config: Config = {
       isCloseable: false,
     },
     navbar: {
-      title: 'Engineering Documentation',
+      title: 'ThinkEngine Engineering Documentation',
       logo: {
         alt: 'ThinkEngine Logo',
         src: 'img/logo.png',
       },
       items: [
-        {type: 'docSidebar', sidebarId: 'gettingStarted', position: 'left', label: 'Architecture'},
+        {type: 'docSidebar', sidebarId: 'gettingStarted', position: 'left', label: 'ThinkEngine'},
         {type: 'docSidebar', sidebarId: 'platform', position: 'left', label: 'Platform'},
         {type: 'docSidebar', sidebarId: 'sentinel', position: 'left', label: 'Sentinel'},
         {type: 'docSidebar', sidebarId: 'darius', position: 'left', label: 'Darius'},

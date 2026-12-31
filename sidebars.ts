@@ -7,8 +7,8 @@ const sidebars: SidebarsConfig = {
       label: 'ThinkEngine architecture',
       collapsed: false,
       items: [
-        'getting-started/what-is-thinkengine',
         'getting-started/architecture',
+        'getting-started/what-is-thinkengine',
         'getting-started/quick-start',
         'getting-started/authentication',
       ],
