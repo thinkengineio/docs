@@ -11,14 +11,23 @@ description: Structured local host access and privilege boundaries.
 
 Sentinel MCP is a separate local adapter between a Model Context Protocol client and the Sentinel command-line runtime. It is not the same component as the retired fleet backend or its remote remediation path.
 
+<p className="architecture-caption"><a href="/img/architecture/te-mcp-bridge.svg" target="_blank" rel="noopener noreferrer">Open full-size diagram (SVG)</a>. On narrow screens, scroll the diagram horizontally.</p>
+
 <div className="architecture-diagram" tabIndex={0} role="region" aria-label="Scrollable architecture diagram">
   <img src="/img/architecture/te-mcp-bridge.svg" alt="MCP client, local sentinel execution, response parsing, and privilege boundary" />
 </div>
 
-<p className="architecture-caption"><a href="/img/architecture/te-mcp-bridge.svg">Open full-size diagram (SVG)</a>. On narrow screens, scroll the diagram horizontally.</p>
-
 
 ## Low-level design and flow
+
+The sequence shows validation and return paths. Validated parameters alone do not establish permission to modify host state.
+
+<p className="architecture-caption"><a href="/img/architecture/te-mcp-sequence.svg" target="_blank" rel="noopener noreferrer">Open full-size diagram (SVG)</a>. On narrow screens, scroll the diagram horizontally.</p>
+
+<div className="architecture-diagram" tabIndex={0} role="region" aria-label="Scrollable architecture diagram">
+  <img src="/img/architecture/te-mcp-sequence.svg" alt="MCP request sequence with invalid-parameter error path and validated local subprocess path to OS and result return" />
+</div>
+
 
 1. The MCP client issues a structured request against a registered tool.
 2. The server validates the parameters appropriate to that request and adapts them to the Sentinel CLI.

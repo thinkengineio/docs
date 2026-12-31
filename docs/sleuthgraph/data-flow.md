@@ -10,11 +10,23 @@ description: Source ingestion, proposal normalization, correlation, case workflo
 
 The implemented flow is investigator-driven. A user creates or opens an owned case, selects a seed entity, and runs a compatible adapter. The result enriches the case with structured observations and evidence. The design avoids claiming autonomous case creation or a general-purpose event-ingestion pipeline.
 
-<div className="architecture-diagram" tabIndex={0} role="region" aria-label="Scrollable architecture diagram">
-  <img src="/img/sleuthgraph/investigation-data-flow.svg" alt="SleuthGraph investigation data flow from case creation and seed selection through adapter execution, normalization, matching, persistence, analyst review and a separately labeled proposed lead model." />
+## Source-to-case data flow (DFD)
+
+<p className="architecture-caption"><a href="/img/sleuthgraph/investigation-data-flow.svg" target="_blank" rel="noopener noreferrer">Open full-size diagram (SVG)</a>. On narrow screens, scroll the diagram horizontally.</p>
+
+<div className="architecture-diagram sg-diagram" tabIndex={0} role="region" aria-label="Scrollable architecture diagram">
+  <img src="/img/sleuthgraph/investigation-data-flow.svg" alt="Source response normalization into separate entity, relationship and evidence proposal streams; case-local matching, persistence, analyst review and a clearly separated proposed lead service." />
 </div>
 
-<p className="architecture-caption"><a href="/img/sleuthgraph/investigation-data-flow.svg">Open full-size diagram (SVG)</a>. On narrow screens, scroll the diagram horizontally.</p>
+## Execution sequence (synchronous and queued)
+
+<p className="architecture-caption"><a href="/img/sleuthgraph/investigation-sequence.svg" target="_blank" rel="noopener noreferrer">Open full-size enrichment sequence (SVG)</a>. On narrow screens, scroll the diagram horizontally.</p>
+
+<div className="architecture-diagram sg-diagram" tabIndex={0} role="region" aria-label="Scrollable enrichment sequence diagram">
+  <img src="/img/sleuthgraph/investigation-sequence.svg" alt="Sequence diagram showing investigator requests, authorization and adapter selection, alternative synchronous or queued execution, provider response, persistence and graph refresh." />
+</div>
+
+The sequence illustrates the enrichment path; a manually entered observation or evidence upload follows the scoped case/evidence service independently. The queued path returns control before the worker completes. The UI later reads the persisted run and graph state rather than assuming a push-delivered result.
 
 ## 1. Create a case and seed the graph
 

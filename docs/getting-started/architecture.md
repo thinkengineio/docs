@@ -7,15 +7,15 @@ description: System boundaries, technology map and engineering data flows.
 
 > **Engineering documentation.** Parts of the underlying work were released as open source or transitioned into separate development initiatives. As a result, the independent platforms and software offerings have been discontinued. This documentation remains as a record of their engineering architecture and design. No hosted SaaS, managed security agents, EDR/XDR service, sensor distribution, public downloads, or public software offering remains available. The implementation of the independent projects is retained privately.
 
-## High-level design
+## High-level system context
 
 ThinkEngine combines several distinct technologies: a host-security agent, a local MCP bridge, a dynamic application security testing scanner, and a historical multi-tenant analysis and orchestration platform. The local tools collect or analyze evidence independently; the historical hosted platform received evidence, maintained organizational context and supported analyst workflows. These are separate execution boundaries, not a single web application.
 
-<div className="architecture-diagram" tabIndex={0} role="region" aria-label="Scrollable architecture diagram">
-  <img src="/img/architecture/te-system-context.svg" alt="High-level system context showing Sentinel, Darius, the MCP bridge and the historical processing platform" />
-</div>
+<p className="architecture-caption"><a href="/img/architecture/te-system-context.svg" target="_blank" rel="noopener noreferrer">Open full-size diagram (SVG)</a>. On narrow screens, scroll the diagram horizontally.</p>
 
-<p className="architecture-caption"><a href="/img/architecture/te-system-context.svg">Open full-size diagram (SVG)</a>. On narrow screens, scroll the diagram horizontally.</p>
+<div className="architecture-diagram" tabIndex={0} role="region" aria-label="Scrollable architecture diagram">
+  <img src="/img/architecture/te-system-context.svg" alt="C4-style context map showing operator, separate local device and scanning boundaries, and historical hosted services" />
+</div>
 
 
 | Technology | Responsibility | Execution boundary |

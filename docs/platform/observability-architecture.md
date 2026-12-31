@@ -11,14 +11,23 @@ description: Separate logs, metrics and security evidence pipelines.
 
 Two distinct host-related data paths existed: operational logs/metrics for the former hosted platform and security evidence gathered by Sentinel on protected hosts. They serve different consumers and should not be confused.
 
+<p className="architecture-caption"><a href="/img/architecture/te-log-observability.svg" target="_blank" rel="noopener noreferrer">Open full-size diagram (SVG)</a>. On narrow screens, scroll the diagram horizontally.</p>
+
 <div className="architecture-diagram" tabIndex={0} role="region" aria-label="Scrollable architecture diagram">
   <img src="/img/architecture/te-log-observability.svg" alt="Operational log aggregation, metric collection and separate security telemetry flows" />
 </div>
 
-<p className="architecture-caption"><a href="/img/architecture/te-log-observability.svg">Open full-size diagram (SVG)</a>. On narrow screens, scroll the diagram horizontally.</p>
-
 
 ## Low-level operational log aggregation
+
+The operational log sequence traces configured source discovery, shipping and a later query. Numeric metrics and security-module records follow separate paths.
+
+<p className="architecture-caption"><a href="/img/architecture/te-log-sequence.svg" target="_blank" rel="noopener noreferrer">Open full-size diagram (SVG)</a>. On narrow screens, scroll the diagram horizontally.</p>
+
+<div className="architecture-diagram" tabIndex={0} role="region" aria-label="Scrollable architecture diagram">
+  <img src="/img/architecture/te-log-sequence.svg" alt="Sequence of configured stream discovery, cursor tracking, label and ship, Loki indexing and Grafana query" />
+</div>
+
 
 Historically, Promtail discovered configured container/service log streams, applied labels and retained a cursor/position for reading streams. It shipped records to Loki, which supported log indexing and query. Grafana supplied operator visualizations. A distinct Prometheus path scraped service and host/container exporters and retained numeric time series; Grafana could query those series independently of Loki logs.
 

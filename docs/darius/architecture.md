@@ -11,11 +11,11 @@ description: Local dynamic application assessment, finding aggregation, and opti
 
 Darius is a dynamic application security testing CLI and scan coordinator. It runs independent scanning engines against authorized targets and combines heterogeneous engine results into normalized findings. Local/standalone scanning and optional historical hosted submission are distinct modes.
 
+<p className="architecture-caption"><a href="/img/architecture/te-darius.svg" target="_blank" rel="noopener noreferrer">Open full-size diagram (SVG)</a>. On narrow screens, scroll the diagram horizontally.</p>
+
 <div className="architecture-diagram" tabIndex={0} role="region" aria-label="Scrollable architecture diagram">
   <img src="/img/architecture/te-darius.svg" alt="Darius engine execution, deduplication, result generation, and historical connected path" />
 </div>
-
-<p className="architecture-caption"><a href="/img/architecture/te-darius.svg">Open full-size diagram (SVG)</a>. On narrow screens, scroll the diagram horizontally.</p>
 
 
 ## Low-level components
@@ -33,8 +33,17 @@ Darius is a dynamic application security testing CLI and scan coordinator. It ru
 
 ## Data flow
 
+The execution status decision complements the component-level aggregation diagram. A completed scan may still have coverage limits; completion is not a security guarantee.
+
+<p className="architecture-caption"><a href="/img/architecture/te-darius-status.svg" target="_blank" rel="noopener noreferrer">Open full-size diagram (SVG)</a>. On narrow screens, scroll the diagram horizontally.</p>
+
+<div className="architecture-diagram" tabIndex={0} role="region" aria-label="Scrollable architecture diagram">
+  <img src="/img/architecture/te-darius-status.svg" alt="Decision model of scan result status distinguishing all-engine failure without findings, partial failures and completion" />
+</div>
+
+
 1. A scan starts with configured scope and options. Only systems the operator is authorized to assess belong in that scope.
-2. The coordinator executes supported engines, each producing source-specific findings and execution status.
+2. The coordinator runs the template-driven engine first, then the optional browser engine if enabled, then the optional API-specification engine if specified. Each attempted engine produces source-specific findings or an error; optional skipped engines are not failed engines.
 3. Aggregation compares canonical rule, target and parameter identity, removes equivalent duplicate findings and favors the higher-confidence observation. Results are returned in stable order.
 4. Final status distinguishes total engine failure with no findings from completed results with warnings due to partial engine failure.
 5. The CLI returns the normalized results. Some editions have HTML reporting and SQLite local history. The connected edition historically supported optional registration and signed result submission; local fallback existed for failed registration.

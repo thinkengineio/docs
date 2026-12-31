@@ -11,14 +11,23 @@ description: Task planning, routing, worker execution, and state.
 
 ThinkEngine's historical orchestration technology routes tasks to specialized agents, manages task dependencies and evaluates execution results. Its interfaces include CLI intake and event-driven integration intake. The architecture separates model reasoning, tool execution and persisted workflow state.
 
+<p className="architecture-caption"><a href="/img/architecture/te-orchestrator.svg" target="_blank" rel="noopener noreferrer">Open full-size diagram (SVG)</a>. On narrow screens, scroll the diagram horizontally.</p>
+
 <div className="architecture-diagram" tabIndex={0} role="region" aria-label="Scrollable architecture diagram">
   <img src="/img/architecture/te-orchestrator.svg" alt="Manager and planner task routing, fix and plan workflows, and broker state" />
 </div>
 
-<p className="architecture-caption"><a href="/img/architecture/te-orchestrator.svg">Open full-size diagram (SVG)</a>. On narrow screens, scroll the diagram horizontally.</p>
-
 
 ## Low-level design
+
+The component view complements the two workflow dependency graphs and distinguishes task/result messaging from transient coordination and durable records.
+
+<p className="architecture-caption"><a href="/img/architecture/te-orchestrator-components.svg" target="_blank" rel="noopener noreferrer">Open full-size diagram (SVG)</a>. On narrow screens, scroll the diagram horizontally.</p>
+
+<div className="architecture-diagram" tabIndex={0} role="region" aria-label="Scrollable architecture diagram">
+  <img src="/img/architecture/te-orchestrator-components.svg" alt="Component topology of integration events, manager, planning, RabbitMQ, specialized workers, tools, transient state and durable records" />
+</div>
+
 
 | Component | Responsibility |
 | --- | --- |

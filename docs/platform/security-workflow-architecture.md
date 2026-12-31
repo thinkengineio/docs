@@ -11,14 +11,23 @@ description: From normalized observations to findings and operator workflows.
 
 The hosted platform consolidated selected host-security observations, scan submissions and integrations into organization-scoped security records. This design did not make raw observations equivalent to confirmed compromise. Security analytics, workflow routing and analyst/manager decisions were separate stages.
 
+<p className="architecture-caption"><a href="/img/architecture/te-security-workflows.svg" target="_blank" rel="noopener noreferrer">Open full-size diagram (SVG)</a>. On narrow screens, scroll the diagram horizontally.</p>
+
 <div className="architecture-diagram" tabIndex={0} role="region" aria-label="Scrollable architecture diagram">
   <img src="/img/architecture/te-security-workflows.svg" alt="Finding normalization, correlation, triage and historical code-security workflow" />
 </div>
 
-<p className="architecture-caption"><a href="/img/architecture/te-security-workflows.svg">Open full-size diagram (SVG)</a>. On narrow screens, scroll the diagram horizontally.</p>
-
 
 ## Low-level design
+
+This logical record model is not a physical database schema. Evidence, a deduplicated finding, workflow disposition and related records serve distinct purposes.
+
+<p className="architecture-caption"><a href="/img/architecture/te-security-records.svg" target="_blank" rel="noopener noreferrer">Open full-size diagram (SVG)</a>. On narrow screens, scroll the diagram horizontally.</p>
+
+<div className="architecture-diagram" tabIndex={0} role="region" aria-label="Scrollable architecture diagram">
+  <img src="/img/architecture/te-security-records.svg" alt="Logical record map showing observations, deduplicated findings, correlations, workflow records, and conditional incident/compliance records" />
+</div>
+
 
 | Component | Role |
 | --- | --- |

@@ -34,11 +34,11 @@ Credentialed adapters can use authorized, per-user provider keys. Stored values 
 
 ## Evidence integrity architecture
 
-<div className="architecture-diagram" tabIndex={0} role="region" aria-label="Scrollable architecture diagram">
+<p className="architecture-caption"><a href="/img/sleuthgraph/evidence-integrity.svg" target="_blank" rel="noopener noreferrer">Open full-size diagram (SVG)</a>. On narrow screens, scroll the diagram horizontally.</p>
+
+<div className="architecture-diagram sg-diagram" tabIndex={0} role="region" aria-label="Scrollable architecture diagram">
   <img src="/img/sleuthgraph/evidence-integrity.svg" alt="SleuthGraph evidence flow showing capture, SHA-256 digest calculation, write of payload bytes, append-only metadata ledger, authorized export/download and independent re-read verification." />
 </div>
-
-<p className="architecture-caption"><a href="/img/sleuthgraph/evidence-integrity.svg">Open full-size diagram (SVG)</a>. On narrow screens, scroll the diagram horizontally.</p>
 
 1. Capture a source response or permitted manual evidence upload.
 2. Validate case access and evidence metadata, then compute a SHA-256 content digest.

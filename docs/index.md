@@ -30,4 +30,14 @@ No hosted SaaS, managed security agents, EDR/XDR service, sensor distribution, p
 
 ## Reading these documents
 
-High-level diagrams show the system and its boundaries. Low-level diagrams describe components, transformation, aggregation, and data outputs. Historical hosted components are documented for engineering context only; sensitive operational details and source distribution are omitted.
+The architecture is presented through complementary diagram types. Each view answers a different engineering question.
+
+| View | What it explains |
+| --- | --- |
+| System context | Actors, independent technologies, external systems and trust boundaries |
+| Container and component design | Runtime boundaries, component responsibilities, interfaces and persistence |
+| Data-flow diagram | What enters a system, how it is transformed or aggregated, and where resulting records go |
+| Sequence and workflow | Order of interactions, asynchronous handoffs, status transitions and failure paths |
+| Logical data model and provenance | How records relate, how evidence is retained and how results can be traced |
+
+All diagrams can be opened as full-size SVGs; on narrow screens the diagram frame scrolls independently. Historical hosted components are documented for engineering context only; sensitive operational details and source distribution are omitted.

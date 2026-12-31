@@ -11,11 +11,11 @@ description: Component-level sensor inputs, evaluation and outputs.
 
 Each module observes a particular host surface. Module inputs, transformations and output records differ; aggregation must preserve context rather than treating the sensors as a uniform pass/fail checklist.
 
-<div className="architecture-diagram" tabIndex={0} role="region" aria-label="Scrollable architecture diagram">
-  <img src="/img/architecture/te-sentinel-sensors.svg" alt="Low-level Sentinel sensor inputs, processing and typed output records" />
-</div>
+<p className="architecture-caption"><a href="/img/architecture/te-sentinel-sensors.svg" target="_blank" rel="noopener noreferrer">Open full-size diagram (SVG)</a>. On narrow screens, scroll the diagram horizontally.</p>
 
-<p className="architecture-caption"><a href="/img/architecture/te-sentinel-sensors.svg">Open full-size diagram (SVG)</a>. On narrow screens, scroll the diagram horizontally.</p>
+<div className="architecture-diagram" tabIndex={0} role="region" aria-label="Scrollable architecture diagram">
+  <img src="/img/architecture/te-sentinel-sensors.svg" alt="Sensor matrix of host and process, authentication, file integrity, container, vulnerability, network and synthetic evidence sources, transformations and outputs" />
+</div>
 
 
 ## Low-level designs

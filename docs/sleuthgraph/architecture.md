@@ -12,11 +12,23 @@ This page describes the implemented application at logical-system and component 
 
 ## High-level design
 
-<div className="architecture-diagram" tabIndex={0} role="region" aria-label="Scrollable architecture diagram">
-  <img src="/img/sleuthgraph/system-architecture.svg" alt="High-level SleuthGraph system architecture showing investigator use of a browser frontend and application API, a worker and external data adapters, and relational, graph, object and queue storage." />
+### 1. System context (C4 Level 1)
+
+<p className="architecture-caption"><a href="/img/sleuthgraph/system-context.svg" target="_blank" rel="noopener noreferrer">Open full-size system context (SVG)</a>. On narrow screens, scroll the diagram horizontally.</p>
+
+<div className="architecture-diagram sg-diagram" tabIndex={0} role="region" aria-label="Scrollable system context diagram">
+  <img src="/img/sleuthgraph/system-context.svg" alt="C4 system context: an investigator works with SleuthGraph, which optionally uses an identity provider and queries authorized data providers." />
 </div>
 
-<p className="architecture-caption"><a href="/img/sleuthgraph/system-architecture.svg">Open full-size diagram (SVG)</a>. On narrow screens, scroll the diagram horizontally.</p>
+The outer boundary defines the workbench in relation to its user and independent systems. The data-provider boundary carries source observations; no provider response establishes an identity or conclusion by itself.
+
+### 2. Runtime architecture (C4 Level 2)
+
+<p className="architecture-caption"><a href="/img/sleuthgraph/system-architecture.svg" target="_blank" rel="noopener noreferrer">Open full-size diagram (SVG)</a>. On narrow screens, scroll the diagram horizontally.</p>
+
+<div className="architecture-diagram sg-diagram" tabIndex={0} role="region" aria-label="Scrollable architecture diagram">
+  <img src="/img/sleuthgraph/system-architecture.svg" alt="High-level SleuthGraph system architecture showing investigator use of a browser frontend and application API, a worker and external data adapters, and relational, graph, object and queue storage." />
+</div>
 
 The investigator uses a browser-based workspace. The frontend renders cases, entities, relationships, evidence, and plugin runs. A separate application API authenticates requests, enforces the relevant case scope, manages persisted records, and dispatches enrichment. A background worker handles queued adapter execution using the same runner abstraction. Adapters connect to supported external sources; external responses are treated as inputs, not as authoritative conclusions.
 
@@ -35,13 +47,13 @@ The investigator uses a browser-based workspace. The frontend renders cases, ent
 
 The graph projection is not the only data store. The relational records are the source of truth; vertex/edge changes are mirrored to AGE in the same database transaction. The current visual graph view reads a case-scoped snapshot from relational records and converts it into browser graph data; it is not a general-purpose arbitrary Cypher interface.
 
-## Low-level design
+## Low-level design (C4 Level 3)
 
-<div className="architecture-diagram" tabIndex={0} role="region" aria-label="Scrollable architecture diagram">
+<p className="architecture-caption"><a href="/img/sleuthgraph/component-architecture.svg" target="_blank" rel="noopener noreferrer">Open full-size diagram (SVG)</a>. On narrow screens, scroll the diagram horizontally.</p>
+
+<div className="architecture-diagram sg-diagram" tabIndex={0} role="region" aria-label="Scrollable architecture diagram">
   <img src="/img/sleuthgraph/component-architecture.svg" alt="Low-level SleuthGraph design showing API routing and authentication, case graph services, plugin dispatch and execution, the relational repositories, graph projection, and evidence storage adapter." />
 </div>
-
-<p className="architecture-caption"><a href="/img/sleuthgraph/component-architecture.svg">Open full-size diagram (SVG)</a>. On narrow screens, scroll the diagram horizontally.</p>
 
 | Subsystem | Inputs | Output and state |
 |---|---|---|
@@ -57,13 +69,13 @@ The graph projection is not the only data store. The relational records are the 
 
 For adapter runs, entity proposals are resolved before relationships, because relationships may reference other proposals. The runner persists the case-scoped batch in a database transaction and records the execution outcome. External blob writes are a separate storage operation, not part of a distributed transaction; a database failure after a successful upload can leave an unreferenced blob.
 
-## Case-centered data model
+## Case-centered data model (logical ERD)
 
-<div className="architecture-diagram" tabIndex={0} role="region" aria-label="Scrollable architecture diagram">
-  <img src="/img/sleuthgraph/case-data-model.svg" alt="Conceptual SleuthGraph case data model: user owns a case, cases contain entities, relationships, plugin runs and evidence records; the evidence record refers to a payload object." />
+<p className="architecture-caption"><a href="/img/sleuthgraph/case-data-model.svg" target="_blank" rel="noopener noreferrer">Open full-size diagram (SVG)</a>. On narrow screens, scroll the diagram horizontally.</p>
+
+<div className="architecture-diagram sg-diagram" tabIndex={0} role="region" aria-label="Scrollable architecture diagram">
+  <img src="/img/sleuthgraph/case-data-model.svg" alt="Conceptual SleuthGraph entity-relationship model, including case ownership, case-scoped entity and relationship endpoints, run records, credentials, and evidence records with separate payload bytes." />
 </div>
-
-<p className="architecture-caption"><a href="/img/sleuthgraph/case-data-model.svg">Open full-size diagram (SVG)</a>. On narrow screens, scroll the diagram horizontally.</p>
 
 | Record | Important logical fields | Association |
 |---|---|---|

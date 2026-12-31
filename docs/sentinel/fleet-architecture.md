@@ -11,14 +11,23 @@ description: Organization-scoped evidence handling and aggregation.
 
 The former fleet service was responsible for receiving host snapshots and typed events, maintaining agent presence/current state, and routing security findings to analytics and workflow processing. Local Sentinel collection is independent of this service.
 
+<p className="architecture-caption"><a href="/img/architecture/te-fleet-ingestion.svg" target="_blank" rel="noopener noreferrer">Open full-size diagram (SVG)</a>. On narrow screens, scroll the diagram horizontally.</p>
+
 <div className="architecture-diagram" tabIndex={0} role="region" aria-label="Scrollable architecture diagram">
   <img src="/img/architecture/te-fleet-ingestion.svg" alt="Historical fleet event ingestion, current state, archive and finding paths" />
 </div>
 
-<p className="architecture-caption"><a href="/img/architecture/te-fleet-ingestion.svg">Open full-size diagram (SVG)</a>. On narrow screens, scroll the diagram horizontally.</p>
-
 
 ## Low-level flow
+
+This sequence separates receipt from independently processed archive work. It does not claim atomic or exactly-once delivery across different storage and workflow operations.
+
+<p className="architecture-caption"><a href="/img/architecture/te-fleet-sequence.svg" target="_blank" rel="noopener noreferrer">Open full-size diagram (SVG)</a>. On narrow screens, scroll the diagram horizontally.</p>
+
+<div className="architecture-diagram" tabIndex={0} role="region" aria-label="Scrollable architecture diagram">
+  <img src="/img/architecture/te-fleet-sequence.svg" alt="Sequence of historical ingestion, current-state and buffer operations, recent writes, finding path and asynchronous archive window" />
+</div>
+
 
 1. A configured agent serialized host context and batched module events before forwarding to the historical ingestion boundary.
 2. The receiving service resolved organization and agent context, maintained last-seen state, and updated its current telemetry view. Incoming observations had host/agent, module, timestamp and data fields.

@@ -11,11 +11,11 @@ description: Host agent lifecycle, local evidence, and boundaries.
 
 Sentinel is a host-resident modular security agent. It gathers host health and security-relevant observations from supported OS interfaces and exposes structured results. The local runtime is distinct from the retired fleet backend.
 
+<p className="architecture-caption"><a href="/img/architecture/te-sentinel-runtime.svg" target="_blank" rel="noopener noreferrer">Open full-size diagram (SVG)</a>. On narrow screens, scroll the diagram horizontally.</p>
+
 <div className="architecture-diagram" tabIndex={0} role="region" aria-label="Scrollable architecture diagram">
   <img src="/img/architecture/te-sentinel-runtime.svg" alt="Sentinel host runtime and local evidence flows" />
 </div>
-
-<p className="architecture-caption"><a href="/img/architecture/te-sentinel-runtime.svg">Open full-size diagram (SVG)</a>. On narrow screens, scroll the diagram horizontally.</p>
 
 
 ## Low-level component design
@@ -31,6 +31,15 @@ Sentinel is a host-resident modular security agent. It gathers host health and s
 | Local operator interface | Expose local results and authorized host actions |
 
 ## Data flow
+
+The sequence distinguishes synchronous snapshots from watcher-produced events. It illustrates logical processing rather than asserting that every event is persisted or sent.
+
+<p className="architecture-caption"><a href="/img/architecture/te-sentinel-lifecycle.svg" target="_blank" rel="noopener noreferrer">Open full-size diagram (SVG)</a>. On narrow screens, scroll the diagram horizontally.</p>
+
+<div className="architecture-diagram" tabIndex={0} role="region" aria-label="Scrollable architecture diagram">
+  <img src="/img/architecture/te-sentinel-lifecycle.svg" alt="Sequence diagram of Sentinel module initialization, snapshot collection, watcher events, local evidence and serializer" />
+</div>
+
 
 1. Platform adapters detect the runtime context and read available host APIs. Capability and support vary according to OS and module.
 2. Snapshot collectors evaluate current state; watcher-based modules observe supported event sources.
