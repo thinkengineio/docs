@@ -1,78 +1,49 @@
 ---
 sidebar_position: 1
-title: Sleuthgraph — Open-Source OSINT Workbench
-description: Typed entity graph for security investigations
+title: SleuthGraph — Engineering Overview
+description: Case-centered investigation architecture and public technical documentation
 ---
 
-# Sleuthgraph
+# SleuthGraph
 
-### Open-Source OSINT Workbench
+SleuthGraph is a case-centered OSINT investigation workbench. It combines typed entity and relationship records, external-data adapters, and a reproducible evidence trail with an interactive graph. Its purpose is to help an investigator organize source observations and examine relationships; the system does not, by itself, establish identity, responsibility, or certainty.
 
-Sleuthgraph is an open-source investigation workbench for security analysts -- think "Grafana for OSINT." It provides a typed entity graph, evidence chain of custody, and a growing library of OSINT plugins so you can map threat infrastructure, track adversary campaigns, and build court-ready investigation packages.
+:::note Project status
+Parts of the underlying work were released as open source or transitioned into separate development initiatives. As a result, the independent platforms and software offerings have been discontinued. This documentation remains as a record of their engineering architecture and design.
 
----
+No hosted SaaS, managed security agents, EDR/XDR service, sensor distribution, public downloads, or public software offering remains available. The implementation of the independent projects is retained privately.
+:::
 
-## Key Features
+## Key design areas
 
-| Feature | Description |
-|---------|-------------|
-| **Entity Graph** | Typed nodes (IP, domain, email, person, org, hash, etc.) with named relationships, visualized as an interactive Cytoscape.js graph |
-| **11 OSINT Plugins** | 8 free community plugins (DNS, WHOIS, crt.sh, VirusTotal, AbuseIPDB, Shodan, IPinfo, GeoIP) + 3 BYOK plugins (GreyNoise, PassiveTotal, SecurityTrails) |
-| **Evidence Chain** | Append-only evidence ledger with SHA-256 content hashing, per-org encryption at rest, and presigned download URLs |
-| **Case Management** | Cases with status tracking, soft-delete, and full CRUD -- organize entities, relationships, and evidence per investigation |
-| **Interactive Visualization** | Cytoscape.js graph view with layout controls, node grouping by type, and detail drawers for entities and relationships |
-| **Plugin Queue** | Background async execution via Redis-backed task queue with run history and status tracking |
+| Area | What the implementation supports |
+|---|---|
+| Case workspace | Investigator-owned cases with active and archived states, tags, and soft deletion |
+| Entity graph | Typed entities, directional relationships, attributes and confidence; interactive case graph visualization |
+| Enrichment | Registered adapters that create typed entity, relationship and evidence proposals from external data |
+| Aggregation | Case-scoped matching of entity and relationship proposals; source and provenance preservation |
+| Evidence | Append-only evidence metadata, SHA-256 content digest, content-addressed object storage, verification, and ledger export |
+| Processing | Synchronous adapter execution and queued background work, with recorded status and result counts |
+| Security | Authentication, case-ownership checks, per-user adapter credential storage and authorized evidence retrieval |
 
----
+## Documentation map
 
-## Architecture
-
-```
-sleuthgraph-web  (Next.js + Mantine + Cytoscape.js)
-       |
-sleuthgraph-api  (FastAPI + PostgreSQL + Apache AGE graph + MinIO + Redis)
-       |
-  OSINT plugins  (async workers consuming from Redis queue)
-```
-
----
+- [High- and low-level architecture](/sleuthgraph/architecture): system boundaries, runtime components, storage, and the case data model.
+- [Investigation and data flow](/sleuthgraph/data-flow): ingestion, normalization, aggregation, case workflow and lead handling.
+- [Security and evidence controls](/sleuthgraph/controls): design controls, trust boundaries, evidence integrity, and operational limitations.
 
 ## Quick Start
 
-```bash
-git clone https://github.com/thinkengineio/sleuthgraph.git
-cd sleuthgraph
-docker compose up
-```
+Public access now consists of this engineering documentation. This guide describes how the application is structured and how a case moves through the system; it does not provide an active service URL, account signup, executable download, or access to private source repositories.
 
-The web UI is available at `http://localhost:3000` and the API at `http://localhost:8000`.
+If you are reviewing the project as a system design, start with the architecture diagram, follow the data flow from a case seed to an enrichment result, and then review the evidence and authorization controls. No installation is required to read those documents.
 
----
+## Publication and licensing history
 
-## Repositories
+The earlier SleuthGraph public source release was distributed under the Apache License 2.0. Current source access is restricted; this change does not revoke rights previously granted under that license. The public documentation describes the design rather than redistributing source or deployment files.
 
-| Repo | Description |
-|------|-------------|
-| [sleuthgraph](https://github.com/thinkengineio/sleuthgraph) | Meta repo -- docs, specs, plans, docker-compose |
-| [sleuthgraph-api](https://github.com/thinkengineio/sleuthgraph-api) | Backend -- FastAPI, PostgreSQL + AGE, plugin SDK |
-| [sleuthgraph-web](https://github.com/thinkengineio/sleuthgraph-web) | Frontend -- Next.js, Mantine, Cytoscape.js |
+See the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) for the original license terms.
 
----
+## Scope and limitations
 
-## Hosted Version
-
-A hosted version is available at [sleuthgraph.io](https://sleuthgraph.io) for teams that prefer not to self-host.
-
----
-
-## License
-
-Sleuthgraph is released under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).
-
----
-
-## Next Steps
-
-- [GitHub: thinkengineio/sleuthgraph](https://github.com/thinkengineio/sleuthgraph) -- Clone the repo and get started
-- [Sentinel Agent](/sentinel/overview) -- Feed endpoint telemetry into your investigations
-- [Darius DAST](/darius/overview) -- Scan targets discovered during OSINT research
+This is engineering documentation derived from reviewed source components, not proof of a currently running hosted service or an independent security certification. Features described as proposed are not shipped claims. External data availability, credentials, and policy restrictions may vary.

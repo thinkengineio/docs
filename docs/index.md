@@ -1,20 +1,33 @@
 ---
 slug: /
-title: ThinkEngine Documentation
+title: Engineering Documentation
+description: Engineering architecture and design of the former independent ThinkEngine and SleuthGraph technologies.
 sidebar_label: Home
 hide_table_of_contents: true
 ---
 
-# ThinkEngine Documentation
+# Engineering Documentation
 
-Welcome to the ThinkEngine documentation. ThinkEngine is an AI-native security monitoring and autonomous agent platform.
+The technical record of the independent ThinkEngine and SleuthGraph projects, including system design, component architecture, and data flows.
 
-## Quick Links
+:::info Project status
+Parts of the underlying work were released as open source or transitioned into separate development initiatives. As a result, the independent platforms and software offerings have been discontinued. This documentation remains as a record of their engineering architecture and design.
 
-- **[Getting Started](/getting-started/what-is-thinkengine)** -- Learn what ThinkEngine is and how to get started.
-- **[Platform Guide](/platform/dashboard)** -- Explore the platform dashboard, tasks, SOC, GRC, and more.
-- **[Sentinel Agent](/sentinel/overview)** -- Deploy and configure the Sentinel monitoring agent.
-- **[Darius DAST](/darius/overview)** -- Scan web apps and APIs for vulnerabilities with ThinkEngine's DAST scanner.
-- **API Reference** -- API documentation is available to authenticated platform users.
-- **[Integrations](/integrations/github)** -- Connect GitHub, Slack, and webhooks.
-- **[Downloads](/downloads/sentinel-agent)** -- Download the Sentinel agent.
+No hosted SaaS, managed security agents, EDR/XDR service, sensor distribution, public downloads, or public software offering remains available. The implementation of the independent projects is retained privately.
+:::
+
+## Architecture and design
+
+| Technology | Engineering documentation |
+| --- | --- |
+| ThinkEngine | [System architecture](/getting-started/architecture) • [Security finding lifecycle](/platform/security-workflow-architecture) |
+| Sentinel host technology | [Runtime architecture](/sentinel/architecture) • [Sensor data flows](/sentinel/sensor-data-flows) • [Historical fleet ingestion](/sentinel/fleet-architecture) |
+| Sentinel MCP | [Local tool bridge architecture](/sentinel/mcp-architecture) |
+| Agent orchestration | [Task planning and worker architecture](/platform/orchestration-architecture) |
+| Operational observability | [Host log and metric aggregation](/platform/observability-architecture) |
+| Darius | [Scanner architecture](/darius/architecture) |
+| SleuthGraph | [Overview](/sleuthgraph/overview) • [System and component architecture](/sleuthgraph/architecture) • [Investigation and data flow](/sleuthgraph/data-flow) • [Evidence and controls](/sleuthgraph/controls) |
+
+## Reading these documents
+
+High-level diagrams show the system and its boundaries. Low-level diagrams describe components, transformation, aggregation, and data outputs. Historical hosted components are documented for engineering context only; sensitive operational details and source distribution are omitted.

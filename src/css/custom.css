@@ -20,3 +20,33 @@
   --ifm-color-primary-lightest: #ADA7F0;
   --docusaurus-highlighted-code-line-bg: rgba(106, 95, 223, 0.15);
 }
+
+/* Historical engineering documentation */
+div[class*="announcementBar"] { min-height: 2.5rem; height: auto; }
+.markdown img[src$=".svg"] { display: block; max-width: 100%; height: auto; margin: 1.25rem auto; }
+.markdown table { display: block; max-width: 100%; overflow-x: auto; }
+.markdown blockquote { border-left-width: 4px; }
+@media (max-width: 996px) {
+  div[class*="announcementBar"] { padding: .4rem .75rem; line-height: 1.35; }
+  .navbar__title { max-width: 12.5rem; }
+}
+
+/* Preserve diagram label size on small screens, with a keyboard-focusable scroller. */
+.architecture-diagram {
+  width: 100%;
+  overflow-x: auto;
+  outline-offset: 2px;
+  margin: 1rem 0 .3rem;
+  overscroll-behavior-inline: contain;
+}
+.architecture-diagram img {
+  display: block;
+  width: 100%;
+  min-width: 760px;
+  max-width: none !important;
+  margin: 0 !important;
+  height: auto;
+}
+.architecture-caption { font-size: .85rem; opacity: .92; margin-bottom: 1.5rem; }
+
+[data-theme=dark] { --ifm-color-primary: #A9A0FF; --ifm-link-color: #A9A0FF; }

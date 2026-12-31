@@ -3,8 +3,8 @@ import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 
 const config: Config = {
-  title: 'ThinkEngine Docs',
-  tagline: 'AI-native security monitoring and autonomous agent platform',
+  title: 'Engineering Documentation',
+  tagline: 'Engineering architecture and design of independent projects',
   favicon: 'favicon.ico',
   url: 'https://docs.thinkengine.io',
   baseUrl: '/',
@@ -51,40 +51,45 @@ const config: Config = {
       defaultMode: 'dark',
       respectPrefersColorScheme: true,
     },
+    announcementBar: {
+      id: 'independent-platforms-discontinued',
+      content: 'Independent platforms and software offerings have been discontinued. <a href="/">Engineering documentation only.</a>',
+      backgroundColor: '#24354b',
+      textColor: '#f3f7fb',
+      isCloseable: false,
+    },
     navbar: {
-      title: 'ThinkEngine',
+      title: 'Engineering Documentation',
       logo: {
         alt: 'ThinkEngine Logo',
         src: 'img/logo.png',
       },
       items: [
-        {type: 'docSidebar', sidebarId: 'gettingStarted', position: 'left', label: 'Getting Started'},
+        {type: 'docSidebar', sidebarId: 'gettingStarted', position: 'left', label: 'Architecture'},
         {type: 'docSidebar', sidebarId: 'platform', position: 'left', label: 'Platform'},
         {type: 'docSidebar', sidebarId: 'sentinel', position: 'left', label: 'Sentinel'},
         {type: 'docSidebar', sidebarId: 'darius', position: 'left', label: 'Darius'},
-        {type: 'docSidebar', sidebarId: 'sleuthgraph', position: 'left', label: 'Sleuthgraph'},
+        {type: 'docSidebar', sidebarId: 'sleuthgraph', position: 'left', label: 'SleuthGraph'},
         {type: 'docSidebar', sidebarId: 'integrations', position: 'left', label: 'Integrations'},
-        {type: 'docSidebar', sidebarId: 'downloads', position: 'left', label: 'Downloads'},
-        {href: 'https://thinkengine.io', label: 'ThinkEngine', position: 'right'},
-        {href: 'https://github.com/thinkengineio', label: 'GitHub', position: 'right'},
       ],
     },
     footer: {
       style: 'dark',
       links: [
         {
-          title: 'Docs',
+          title: 'Engineering documentation',
           items: [
-            {label: 'Getting Started', to: '/getting-started/what-is-thinkengine'},
-            {label: 'Sentinel Agent', to: '/sentinel/overview'},
-            {label: 'Darius DAST', to: '/darius/overview'},
+            {label: 'System architecture', to: '/getting-started/architecture'},
+            {label: 'Sentinel architecture', to: '/sentinel/architecture'},
+            {label: 'Darius architecture', to: '/darius/architecture'},
+            {label: 'SleuthGraph architecture', to: '/sleuthgraph/architecture'},
           ],
         },
         {
-          title: 'Product',
+          title: 'Project status',
           items: [
             {label: 'ThinkEngine', href: 'https://thinkengine.io'},
-            {label: 'GitHub', href: 'https://github.com/thinkengineio'},
+            {label: 'Engineering documentation', to: '/'},
           ],
         },
         {

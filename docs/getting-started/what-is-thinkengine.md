@@ -1,52 +1,31 @@
 ---
-sidebar_position: 1
-title: What is ThinkEngine?
-description: AI-native security monitoring and autonomous agent platform
+title: ThinkEngine engineering overview
+description: A historical independent security engineering design.
 ---
 
-# What is ThinkEngine?
+# ThinkEngine engineering overview
 
-ThinkEngine is an AI-native security platform that combines **autonomous AI agents** with **enterprise security monitoring** to give your team continuous protection, compliance visibility, and intelligent automation -- all from a single pane of glass.
+> **Engineering documentation.** Historical design only. The hosted platform and software offerings are discontinued; this is not an installation or operational guide.
 
-## Core Capabilities
+ThinkEngine was designed as a modular environment for host measurement, security evidence processing, dynamic application scanning, analytical workflows and task orchestration.
 
-### Sofia -- Your Autonomous AI Agent
+:::info Project status
+Parts of the underlying work were released as open source or transitioned into separate development initiatives. As a result, the independent platforms and software offerings have been discontinued. This documentation remains as a record of their engineering architecture and design.
 
-Sofia is the AI agent at the heart of ThinkEngine. She autonomously executes security and engineering tasks: triaging issues, writing and reviewing code, scanning for vulnerabilities, and delivering results as pull requests or structured reports. Submit a task through the dashboard or API and Sofia handles the rest.
+No hosted SaaS, managed security agents, EDR/XDR service, sensor distribution, public downloads, or public software offering remains available. The implementation of the independent projects is retained privately.
+:::
 
-### Security Operations Center (SOC)
+Its architecture combined local Sentinel host collectors, the separate Sentinel MCP bridge and Darius scanner with a historical multi-tenant processing and orchestration service. The independent control plane, its operational monitoring and hosted APIs have been retired.
 
-Centralized security monitoring with real-time alerting, incident management, and threat intelligence correlation. ThinkEngine ingests telemetry from endpoints, cloud infrastructure, and third-party sources to surface actionable security events.
+## Technology map
 
-### Governance, Risk & Compliance (GRC)
+- [System architecture](/getting-started/architecture)
+- [Sentinel host runtime](/sentinel/architecture) and [individual sensor flows](/sentinel/sensor-data-flows)
+- [Fleet ingestion and historical storage](/sentinel/fleet-architecture)
+- [Local MCP bridge](/sentinel/mcp-architecture)
+- [Agent orchestration](/platform/orchestration-architecture)
+- [Host log aggregation](/platform/observability-architecture)
+- [Security workflows](/platform/security-workflow-architecture)
+- [Darius DAST](/darius/architecture)
 
-Track compliance frameworks, manage risk registers, collect audit evidence, and generate reports. ThinkEngine maps your security posture against industry standards so compliance officers and auditors have what they need.
-
-### Code Security Scanning
-
-Integrated SAST (Static Application Security Testing) and SCA (Software Composition Analysis) detect vulnerabilities in your source code and dependencies before they reach production.
-
-### MITRE ATT&CK Coverage Mapping
-
-Visualize your detection coverage against the MITRE ATT&CK framework. Identify gaps in your defenses and prioritize security investments with data-driven insights.
-
-### Endpoint Monitoring with Sentinel
-
-The **Sentinel agent** is a lightweight, cross-platform binary that runs on your endpoints and feeds security telemetry into the ThinkEngine platform. It covers file integrity monitoring, secrets scanning, vulnerability detection, CIS hardening audits, and more. Sentinel runs on macOS and Linux with native support for both x86_64 and ARM64 architectures.
-
-### Incident Management
-
-Create, track, and resolve security incidents with full audit trails. Integrate with your existing workflows through GitHub, Slack, and webhook integrations.
-
-## Who Is ThinkEngine For?
-
-- **Security teams** looking for AI-augmented monitoring and autonomous response
-- **DevSecOps engineers** who want security scanning integrated into their development workflow
-- **Compliance officers** managing audits, evidence collection, and framework adherence
-- **CISOs** seeking unified visibility across endpoints, code, and cloud infrastructure
-
-## Next Steps
-
-- [Quick Start](/getting-started/quick-start) -- Get up and running in 5 minutes
-- [Sentinel Agent](/sentinel/overview) -- Deploy endpoint monitoring
-- API documentation is available to authenticated platform users
+These pages describe what was designed and implemented in the independent projects, not available services or supported distributions.

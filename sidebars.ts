@@ -4,10 +4,11 @@ const sidebars: SidebarsConfig = {
   gettingStarted: [
     {
       type: 'category',
-      label: 'Getting Started',
+      label: 'ThinkEngine architecture',
       collapsed: false,
       items: [
         'getting-started/what-is-thinkengine',
+        'getting-started/architecture',
         'getting-started/quick-start',
         'getting-started/authentication',
       ],
@@ -16,16 +17,18 @@ const sidebars: SidebarsConfig = {
   platform: [
     {
       type: 'category',
-      label: 'Platform Guide',
+      label: 'Historical platform design',
       collapsed: false,
       items: [
+        'platform/orchestration-architecture',
+        'platform/observability-architecture',
+        'platform/security-workflow-architecture',
         'platform/dashboard',
         'platform/soc',
         'platform/grc',
         'platform/code-security',
         'platform/incidents',
         'platform/mitre',
-        'platform/billing',
         'platform/sofia-ai',
       ],
     },
@@ -33,11 +36,14 @@ const sidebars: SidebarsConfig = {
   sentinel: [
     {
       type: 'category',
-      label: 'Sentinel Agent',
+      label: 'Sentinel host architecture',
       collapsed: false,
       items: [
         'sentinel/overview',
-        'sentinel/installation',
+        'sentinel/architecture',
+        'sentinel/sensor-data-flows',
+        'sentinel/fleet-architecture',
+        'sentinel/mcp-architecture',
         'sentinel/configuration',
         'sentinel/monitoring',
         'sentinel/investigate',
@@ -58,7 +64,7 @@ const sidebars: SidebarsConfig = {
       collapsed: false,
       items: [
         'darius/overview',
-        'darius/installation',
+        'darius/architecture',
         'darius/cli-reference',
         'darius/scan-profiles',
       ],
@@ -67,10 +73,13 @@ const sidebars: SidebarsConfig = {
   sleuthgraph: [
     {
       type: 'category',
-      label: 'Sleuthgraph',
+      label: 'SleuthGraph',
       collapsed: false,
       items: [
         'sleuthgraph/overview',
+        'sleuthgraph/architecture',
+        'sleuthgraph/data-flow',
+        'sleuthgraph/controls',
       ],
     },
   ],
@@ -119,7 +128,7 @@ const sidebars: SidebarsConfig = {
   downloads: [
     {
       type: 'category',
-      label: 'Downloads',
+      label: 'Former distribution and release record',
       collapsed: false,
       items: [
         'downloads/sentinel-agent',
