@@ -1,0 +1,13 @@
+# Publisher preference: restrict AI training, AI search and on-demand AI retrieval.
+# Existing license permissions are unchanged. Ordinary web search remains allowed.
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: *
+Allow: /
